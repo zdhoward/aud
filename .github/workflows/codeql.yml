@@ -1,16 +1,9 @@
 name: CodeQL
 
+# Manual dispatch only: GitHub Actions is paid. The owner runs it by hand, only to gate a major
+# release of a monetized product. Do not add push/pull_request/schedule triggers back.
 on:
-  push:
-    branches:
-      - main
-      - master
-  pull_request:
-    branches:
-      - main
-      - master
-  schedule:
-    - cron: "0 6 * * 1"
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
